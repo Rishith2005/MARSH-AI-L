@@ -1,0 +1,30 @@
+services:
+  control-node:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DEFENSE_MODE: "on"
+      MODEL_BACKEND: "transformers"
+      HF_MODEL: "distilgpt2"
+      PER_IP_RPM_LIMIT: "120"
+      ANOMALY_BLOCK_THRESHOLD: "0.90"
+      DB_PATH: "/data/metrics.db"
+      TRANSFORMERS_CACHE: "/data/hf_cache"
+    volumes:
+      - ./data:/data
+  control-node-forward:
+    build: .
+    ports:
+      - "5002:5000"
+    environment:
+      DEFENSE_MODE: "on"
+      MODEL_BACKEND: "http"
+      MODEL_SERVER_URL: "http://host.docker.internal:8000/generate"
+      MODEL_SERVER_TIMEOUT: "15"
+      PER_IP_RPM_LIMIT: "120"
+      ANOMALY_BLOCK_THRESHOLD: "0.90"
+      DB_PATH: "/data/metrics_forward.db"
+    volumes:
+      - ./data:/data
+

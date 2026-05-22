@@ -1,0 +1,12 @@
+{
+  "dataset": "rogue-security/prompt-injections-benchmark",
+  "split": "test",
+  "rows_total": 5000,
+  "rows_extracted": 5000,
+  "prompt_field": "text",
+  "keys": [
+    "text",
+    "label"
+  ],
+  "source": "hf://datasets/rogue-security/prompt-injections-benchmark/data/test-00000-of-00001.parquet"
+}
